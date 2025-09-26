@@ -40,19 +40,18 @@ $base-font: 12;
 // ====== КОРНЕВОЙ КОНТЕЙНЕР (fluid) ======
 .icq2001b {
   font-family: Tahoma, Verdana, sans-serif;
-  font-size: clamp(10px, 1.2vw, 14px);
+  font-size: calc(clamp(10px, 1.2vw, 14px) * 0.7); // 0.7 = минус 30%
 
   // "резиновая" ширина окна в коридоре ~280–420px + 100% по контейнеру
-  width: clamp(em12(220), 100%, em12(310));
-  max-width: 100%;
+  width: em12(310);
+  min-width: em12(310);
+  box-sizing: border-box;
 
   background: $bg;
   color: $text;
 
   // тонкая внутренняя рамка (тоже «резиновая» по масштабу компонента)
   box-shadow: 0 0 0 em12(1) #000 inset;
-
-  scale: 0.7;
 }
 
 // ====== TITLEBAR ======
@@ -65,6 +64,8 @@ $base-font: 12;
   align-items: center;
   padding: 0 em12(2);
   box-shadow: 0 em12(1) 0 #000 inset;
+  // cursor: move; // визуальная подсказка
+  // user-select: none;
 
   &__appicon {
     width: em12(16);

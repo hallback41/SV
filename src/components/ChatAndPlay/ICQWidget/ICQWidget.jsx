@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import s from './_ICQWidget.module.scss'
+import useDraggable from '@/hooks/useDraggable'
 
 const Contact = ({ status = 'na', name, addons = [] }) => (
   <li className={s.contact}>
@@ -15,11 +16,20 @@ const Contact = ({ status = 'na', name, addons = [] }) => (
   </li>
 )
 
-export default function ICQ2001b() {
+export default function ICQ2001b({ boundsRef }) {
+  const titlebarRef = useRef(null)
+  const dragRef = useDraggable({
+    handleRef: titlebarRef,
+    boundsRef,
+    initial: { x: 8, y: 8 },
+    scale: 0.9, // подберёшь под дизайн
+    ignoreSelector: 'button, a, input',
+  })
+
   return (
-    <div className={s.icq2001b}>
+    <div className={s.icq2001b} ref={dragRef}>
       {/* Title bar (как у Win98) */}
-      <div className={s.titlebar}>
+      <div className={s.titlebar} ref={titlebarRef}>
         <i className={s.titlebar__appicon} />
         <span className={s.titlebar__title}>ICQ</span>
         <div className={s.titlebar__controls}>
@@ -29,6 +39,7 @@ export default function ICQ2001b() {
         </div>
       </div>
 
+      {/* ...остальной ваш JSX без изменений... */}
       {/* Верхний промо-блок и версия */}
       <div className={s.header}>
         <div className={s.promo}>
@@ -44,7 +55,6 @@ export default function ICQ2001b() {
         </a>
       </div>
 
-      {/* Корпус окна: список + боковая панель */}
       <div className={s.body}>
         <div className={s.listWrap}>
           <div className={s.listHead}>
@@ -64,7 +74,6 @@ export default function ICQ2001b() {
               <Contact status="file" name="Elizabeth" />
             </ul>
 
-            {/* Фальш-скроллбар как на скрине */}
             <div className={s.scrollbar}>
               <button className={`${s.scrollbar__btn} ${s['scrollbar__btn--up']}`} />
               <div className={s.scrollbar__track}>
@@ -74,7 +83,6 @@ export default function ICQ2001b() {
             </div>
           </div>
 
-          {/* Кнопочные блоки */}
           <button className={`${s.btn} ${s['btn--wide']}`}>How to Start</button>
           <button className={`${s.btn} ${s['btn--wide']}`}>Add Features</button>
 
@@ -109,7 +117,6 @@ export default function ICQ2001b() {
           </div>
         </div>
 
-        {/* Боковая панель с вертикальным логотипом и иконками */}
         <aside className={s.sidebar}>
           <div className={s.sidebar__label}>ICQuick</div>
           <button className={`${s.sicon} ${s['sicon--user']}`} />

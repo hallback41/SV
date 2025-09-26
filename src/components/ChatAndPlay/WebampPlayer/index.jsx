@@ -1,4 +1,3 @@
-// WebampPlayer.jsx
 import { useEffect, useRef } from 'react'
 import Webamp from 'webamp'
 import { skinUrl, playlist } from './webamp.skin'
@@ -8,47 +7,34 @@ export default function WebampPlayer({ hostId }) {
 
   useEffect(() => {
     if (webampRef.current) return
-    const host = document.getElementById(hostId)
-    if (!host) return
 
     const webamp = new Webamp({
       initialTracks: playlist,
       initialSkin: { url: skinUrl },
       options: {
-        availableWindows: ['main'], // только главное окно
+        availableWindows: ['main'],
         initialWindowLayout: {
-          main: { position: { x: 0, y: 0 }, open: true }, // ← старт в (0,0)
+          main: { position: { x: 0, y: 0 }, open: true },
         },
       },
     })
-    webampRef.current = webamp
 
     if (Webamp.browserIsSupported()) {
-      webamp.renderWhenReady(host).then(() => {
-        // На некоторых скинах/сборках библиотека всё равно даёт лёгкий оффсет.
-        // Прибьём координаты напрямую на главном окне:
-        const main =
-          host.querySelector('[data-window-id="main"]') || host.querySelector('.webamp-window')
-        if (main) {
-          main.style.left = '0px'
-          main.style.top = '0px'
-        }
-
-        // (опционально) запрет закрытия, как раньше:
-        const off = webamp.onWillClose((cancel) => cancel())
-        webampRef.current._cleanup = () => off?.()
-      })
-    }
-
-    return () => {
-      try {
-        webampRef.current?._cleanup?.()
-        webampRef.current?.dispose?.()
-      } finally {
-        webampRef.current = null
+      const hostEl = document.getElementById(hostId)
+      if (hostEl) {
+        webamp.renderWhenReady(hostEl).then(() => {
+          // Убираем кнопки закрытия и сворачивания
+          const closeBtn = hostEl.querySelector('.window .close')
+          const shadeBtn = hostEl.querySelector('.window .shade')
+          if (closeBtn) closeBtn.style.display = 'none'
+          if (shadeBtn) shadeBtn.style.display = 'none'
+        })
       }
     }
+
+    webampRef.current = webamp
   }, [hostId])
 
+  // компонент больше не создаёт свой div — он рендерит прямо в переданный host
   return null
 }
