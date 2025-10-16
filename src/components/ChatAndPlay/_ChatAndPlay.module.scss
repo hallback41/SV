@@ -1,5 +1,8 @@
 .ChatAndPlay {
   background: var(--color-bg-main);
+  overflow: hidden; /* всё, что вылезает — скрывается */
+
+  z-index: 10;
 
   &__wrapper {
     position: relative; /* теперь дети с absolute будут ограничены этим контейнером */
@@ -27,6 +30,11 @@
         left: 0 !important;
       }
     }
+  }
+
+  &__StartMenuwrapper {
+    position: relative;
+    height: 200px;
   }
 }
 

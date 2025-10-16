@@ -1,0 +1,303 @@
+/* БЭМ-блок: .start  */
+/* Ретро-палитра и размеры – на переменных, чтобы было легко поддерживать */
+:root {
+  --win98-gray: #c0c0c0;
+  --win98-dark: #808080;
+  --win98-black: #000;
+  --win98-white: #fff;
+  --win98-blue: #000080;
+
+  --taskbar-h: clamp(36px, 5.5vh, 46px);
+  --menu-w: clamp(220px, 20vw, 280px);
+  --brand-w: 42px;
+  --radius: 0; /* в Win98 углы квадратные */
+  --gap: 4px;
+
+  --font: 'Tahoma', 'MS Sans Serif', system-ui, sans-serif;
+  --fs: 14px;
+}
+
+.start {
+  position: absolute;
+  bottom: 0; /* контейнер для внутреннего абсолютного позиционирования */
+  width: 100%;
+  height: 100%; /* задавай высоту родителю или самому компоненту */
+  overflow: hidden;
+  pointer-events: auto;
+
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 1.2;
+
+  /* ——— Панель задач ——— */
+  &__taskbar {
+    pointer-events: auto;
+    display: flex; /* заменил grid */
+    align-items: center;
+    justify-content: space-between; /* лево ↔ право */
+    gap: 8px;
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: var(--taskbar-h);
+    padding: 4px 6px;
+
+    background: var(--win98-gray);
+    border-top: 2px solid var(--win98-white);
+    box-shadow:
+      inset 0 2px 0 0 var(--win98-white),
+      inset 0 -2px 0 0 var(--win98-dark);
+
+    z-index: 99;
+  }
+
+  /* Кнопка Start */
+  &__button {
+    appearance: none;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    height: calc(var(--taskbar-h) - 8px);
+    padding: 0 10px;
+
+    background: var(--win98-gray);
+    border: 2px solid var(--win98-white);
+    border-right-color: var(--win98-dark);
+    border-bottom-color: var(--win98-dark);
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    &:active,
+    &[aria-pressed='true'] {
+      border: 2px inset var(--win98-dark);
+    }
+  }
+
+  &__button-logo {
+    background-image: url('@/assets/start/start-button-logo.png');
+    width: 32px;
+    height: 36px;
+    background-repeat: none;
+  }
+
+  &__button-text {
+    font-weight: 600;
+  }
+
+  /* Быстрый запуск */
+  &__quicklaunch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__ql-icon {
+    pointer-events: auto;
+    height: calc(var(--taskbar-h) - 10px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: var(--win98-gray);
+    border: 2px solid var(--win98-white);
+    border-right-color: var(--win98-dark);
+    border-bottom-color: var(--win98-dark);
+    cursor: pointer;
+
+    &:active {
+      border: 2px inset var(--win98-dark);
+    }
+  }
+
+  /* ——— Меню ——— */
+  &__menu {
+    pointer-events: auto;
+
+    /* было fixed => абсолют внутри .start */
+    position: absolute;
+    left: 0;
+    bottom: var(--taskbar-h);
+
+    width: var(--menu-w);
+    background: var(--win98-gray);
+    border: 2px solid var(--win98-black);
+    display: grid;
+    grid-template-columns: var(--brand-w) 1fr;
+    z-index: 10; /* локальный, в пределах компонента */
+  }
+
+  /* Синяя вертикальная полоса с надписью Windows 98 */
+  &__menu-brand {
+    background: var(--win98-blue);
+    border-left: 2px solid var(--win98-gray);
+    border-right: 2px solid var(--win98-gray);
+    border-top: 2px solid var(--win98-gray);
+    box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.3);
+
+    display: flex;
+    align-items: center;
+    justify-content: end;
+
+    /* вертикальная полоска */
+    writing-mode: vertical-lr; /* фон тянется вертикально */
+    text-orientation: mixed;
+    padding-bottom: 14px; /* отступы внутри */
+  }
+
+  &__menu-brand-text {
+    color: var(--win98-white);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    user-select: none;
+
+    /* сам текст крутим */
+    transform: rotate(-180deg);
+    transform-origin: center;
+  }
+
+  &__menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    min-width: 0;
+  }
+
+  &__separator {
+    height: 1px;
+    background: linear-gradient(to bottom, #e0e0e0, #9a9a9a);
+    margin: 4px 2px;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    border-radius: 2px;
+    user-select: none;
+    position: relative;
+    cursor: default;
+
+    &:hover,
+    &:focus {
+      background: var(--win98-blue);
+      color: var(--win98-white);
+      outline: none;
+    }
+
+    &--has-submenu > .start__arrow {
+      opacity: 0.8;
+    }
+
+    /* Подменю открывается по ховеру/фокусу */
+    &--has-submenu:hover > .start__submenu,
+    &--has-submenu:focus-within > .start__submenu {
+      display: block;
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    image-rendering: pixelated;
+  }
+
+  &__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__arrow {
+    margin-left: 8px;
+  }
+
+  &__submenu {
+    position: absolute;
+    top: 0;
+    left: calc(100% - 2px);
+    min-width: clamp(180px, 16vw, 240px);
+    background: var(--win98-gray);
+    border: 2px solid var(--win98-black);
+    display: none;
+    z-index: 1001;
+    padding: 4px;
+    list-style: none;
+
+    /* открытое подменю при управлении с клавиатуры */
+    &--open {
+      display: block;
+    }
+  }
+
+  &__tray {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px;
+
+    background: var(--win98-gray);
+    border: 2px solid var(--win98-white);
+    border-left-color: var(--win98-dark);
+    border-top-color: var(--win98-dark);
+    position: relative;
+  }
+
+  &__tray-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover .start__tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background: #ffffe1; /* классический вин98 tooltip */
+    border: 1px solid var(--win98-black);
+    padding: 2px 6px;
+    font-size: 12px;
+    font-family: var(--font);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+    pointer-events: none;
+    z-index: 2000;
+  }
+
+  &__tray-icon {
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
+    cursor: default;
+  }
+
+  &__clock {
+    font-family: var(--font);
+    font-size: 12px;
+    min-width: 50px;
+    text-align: center;
+    user-select: none;
+  }
+}

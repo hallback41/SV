@@ -2,6 +2,8 @@
 import styles from './_ChatAndPlay.module.scss'
 import ICQ from './ICQWidget/ICQWidget'
 import WebampPlayer from './WebampPlayer'
+import StartMenu from './StartMenu/StartMenu98'
+
 import { useRef } from 'react'
 
 export default function ChatAndPlay() {
@@ -17,6 +19,7 @@ export default function ChatAndPlay() {
         <aside className={styles.ChatAndPlay__Webampwrapper}>
           <div id="winamp-host" className={styles.winampHost} />
           <WebampPlayer hostId="winamp-host" />
+          <StartMenu />
         </aside>
       </div>
     </section>

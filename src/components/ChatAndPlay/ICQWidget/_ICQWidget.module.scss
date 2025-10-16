@@ -64,8 +64,8 @@ $base-font: 12;
   align-items: center;
   padding: 0 em12(2);
   box-shadow: 0 em12(1) 0 #000 inset;
-  // cursor: move; // визуальная подсказка
-  // user-select: none;
+  cursor: move; // визуальная подсказка
+  user-select: none;
 
   &__appicon {
     width: em12(16);
